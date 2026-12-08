@@ -4,7 +4,16 @@ const express = require("express");
 // 2 - Importa o CORS - permite que o navegador "converse com o servidor"
 const cors = require("cors");
 
-// 3 - Cria o SERVIDOR  (como ligar um PC)
+// 3 - Importa a conexão com o banco de dados
+const db = require("../db.js");
+
+// 4 - Importar o session que permite gerenciar sessões de usuário
+const session = require("express-session");
+
+// 5 - Importa o bcryptsjs - para criptografar e comparar senhas
+const bcrypt = require("bcryptjs");
+
+// 6 - Cria o SERVIDOR  (como ligar um PC)
 const app = express();
 
 // 4 - Ativa o CORS  - libera a comunicação 
@@ -29,8 +38,41 @@ app.post("/contato",(req,res) => {
     res.send("Mensagem recebida com sucesso!");
     });
     
-app.post("/cadastro",(req,res) => {
+app.post("/cadastro",async (req,res) => {
+    try{
+        //const nome =  req.body.nome
+        //const email = req.body.email
+        //const senha = req.body.senha
 
+        const {nome,email,senha} = req.body // forma destruturada JS
+
+        if(!nome || !email || !senha){
+            return res.status(400).json({erro:"Preencha todos os campos"})
+        }
+
+        // Cria um array[rows] e guardo dentro o resultado do select
+        const [rows] =  db.execute("SELECT id FROM tb_usuarios WHERE email=?",[email])
+        // busca se o e-mail existe no banco e retorna o id
+        if(rows.length > 0){
+            return res.status(409).json({erro:"E-mail já cadastrado"})
+        }
+
+        // Criptografa a senha e guarda dentro da variável
+        const senhaHash = await bcrypt.hash(senha,10);
+            // gera o hash da senha com custo 10(mais seguro)
+
+        await db.execute("INSERT INTO tb_usuarios(nome,email,senha) VALUES(?,?,?)",
+            [nome,email,senhaHash])
+            // substitui os ? pelos valores reais vindo do form
+        
+        res.status(201).json({mensagem: "Cadastro realizado com sucesso"})
+            // retorna 201 (criado com sucesso)
+    
+    } catch(erro){
+        // Retorna 500 se o servidor não conseguir cadastrar
+        console.error(erro); // aparece no terminal pro dev
+        res.status(500).json({erro: "Erro ao cadastrar usuário!"})
+    }
 })    
 
 app.post("/login",(req,res) => {
