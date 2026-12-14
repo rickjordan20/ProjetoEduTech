@@ -21,7 +21,7 @@ const listOrigins = [
     "http://localhost:5500", //ambiente local LiveServer
     "http://127.0.0.1:5500", //ambiente local LiveServer
     "http://localhost:5501", //ambiente local LiveServer
-    "https://rickjordan20.github.io/" //dominio do frontend em produção
+    "https://rickjordan20.github.io" //dominio do frontend em produção
 ]
 
 // 8 - Ativa o CORS  - libera a comunicação 
@@ -45,12 +45,12 @@ app.use(express.json());
 // 10 - Configuração de Sessão (do navegador)
 const sessionConfig = {
     secret: process.env.SESSION_SECRET, // chave secreta para assinar o cookie
-    ressave: false, // não salva as sessões se não houver mudanças
+    resave: false, // não salva as sessões se não houver mudanças
     name: "edutech.sid", // nome personalizado do cookie da sessão
     saveUninitialized: false, // não cria sessão para usuários não logados
     cookie: {
         httpOnly: true, // bloqueia o acesso via JavaScript
-        maxAge: 100 * 60 * 60 // sessão expira em 1 hora ( em mil)
+        maxAge: 1000 * 60 * 60 // sessão expira em 1 hora ( em mil)
     }
 
 }
@@ -86,7 +86,7 @@ app.post("/cadastro",async (req,res) => {
         }
 
         // Cria um array[rows] e guardo dentro o resultado do select
-        const [rows] =  db.execute("SELECT id FROM tb_usuarios WHERE email=?",[email])
+        const [rows] = await db.execute("SELECT id FROM tb_usuarios WHERE email=?",[email])
         // busca se o e-mail existe no banco e retorna o id
         if(rows.length > 0){
             return res.status(409).json({erro:"E-mail já cadastrado"})

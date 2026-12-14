@@ -95,8 +95,9 @@ if(formLogin){
 
             // Login OK -> redireciona para pagina de cursos
             if(resposta.ok){
-                window.location.href("../PAGES/cursos.html")
+                window.location.href="../PAGES/cursos.html"
             }
+            
          } catch(erro){
             console.log(erro); //aparece no terminal para o dev
             mensagem.textContent="Erro ao conectar com o servidor!"
