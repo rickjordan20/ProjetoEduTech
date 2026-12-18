@@ -20,7 +20,7 @@ form.addEventListener("submit", async function(event){
 // 2 - PARTE - ENVIO DOS DADOS PARA O SERVIDOR E RESPOSTA
 try {
     // 6 - Envia os dados para servidor usando FETCH
-    const resposta = await fetch("https://projetoedutech.onrender.com/contato",{
+    const resposta = await fetch("/contato",{
         method: "POST",    // POST = estamos enviando dados
         headers:{
             "Content-Type": "application/json" // Avisa que o formato é do tipo JSON

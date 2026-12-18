@@ -58,6 +58,12 @@ const sessionConfig = {
 // 11 - Configura a sessão do servidor
 app.use(session(sessionConfig))
 
+
+//Redireciona para a página inicial do site
+app.get("/", (req,res) => {
+    res.redirect("/PAGES/index.html");
+});
+
 // 1 - Define a rota do tipo POST "/contato"
 // Quando o form enviar dados para /contato, 
 // essa função executa 
