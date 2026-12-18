@@ -2,7 +2,7 @@ const formCadastro = document.getElementById("formCadastro");
 const mensagem = document.getElementById("mensagemCadastro");
 
 // Cria uma variável para receber a URL da Requisição API
-const API_URL = "http://localhost:3000";
+const API_URL = "https://projetoedutech.onrender.com";
 // use localhost para desenvolvimento local
 // use o link do Render para produção / quando publicar o site
 
