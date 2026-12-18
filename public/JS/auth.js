@@ -2,7 +2,6 @@ const formCadastro = document.getElementById("formCadastro");
 const mensagem = document.getElementById("mensagemCadastro");
 
 // Cria uma variável para receber a URL da Requisição API
-const API_URL = "https://projetoedutech.onrender.com";
 // use localhost para desenvolvimento local
 // use o link do Render para produção / quando publicar o site
 
@@ -33,7 +32,7 @@ if(formCadastro){
 
     try{
         //Enviar os dados para o servidor
-        const resposta = await fetch(`${API_URL}/cadastro`, {
+        const resposta = await fetch(`/cadastro`, {
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({nome,email,senha})
@@ -79,7 +78,7 @@ if(formLogin){
 
          try{
             // Envia os dados para o servidor via POST
-            const resposta = await fetch(`${API_URL}/login`,{
+            const resposta = await fetch(`/login`,{
                 method: "POST",
                 headers: {"Content-Type":"application/json"},
                 credentials: "include",     
