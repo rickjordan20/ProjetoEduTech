@@ -61,7 +61,7 @@ app.use(session(sessionConfig))
 
 //Redireciona para a página inicial do site
 app.get("/", (req,res) => {
-    res.redirect("/PAGES/index.html");
+    res.redirect("/index.html");
 });
 
 // 1 - Define a rota do tipo POST "/contato"
